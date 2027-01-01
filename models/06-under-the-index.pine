@@ -1,0 +1,37 @@
+//@version=6
+// Macro-Flows, Model 6: what's happening under the index?
+// Open a daily chart of SP:SPX, paste this into the Pine Editor and choose "Add to chart".
+// How to read it: models/06-under-the-index.md
+indicator("MF6: Under the index", "MF6 Under", overlay = false)
+
+window = input.int(20, "Days to look back", minval = 5)
+
+move(string sym) => request.security(sym, timeframe.period, 100.0 * (close / close[window] - 1))
+up(float m) => m > 0 ? 1 : 0
+
+index   = move("SP:SPX")
+average = move("AMEX:RSP")
+tech    = move("AMEX:XLK")
+
+// How many of the 11 sectors rose?
+count = up(tech) + up(move("AMEX:XLC")) + up(move("AMEX:XLY")) + up(move("AMEX:XLP")) + up(move("AMEX:XLE")) + up(move("AMEX:XLF")) + up(move("AMEX:XLV")) + up(move("AMEX:XLI")) + up(move("AMEX:XLB")) + up(move("AMEX:XLU")) + up(move("AMEX:XLRE"))
+
+most = count >= 6
+kind = index > 0 ? (most ? "Broad rise" : "Narrow rise") : (most ? "Rotation" : "Broad fall")
+col  = index > 0 ? (most ? #00b894 : #f2a600) : (most ? #257de0 : #f47230)
+
+plot(count, "Sectors up", col, 2, plot.style_columns)
+plot(6, "Half", color.gray, 1)
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Pattern, last " + str.tostring(window) + " days", kind)
+    row(t, 1, "Sectors up", str.tostring(count) + " of 11")
+    row(t, 2, "S&P 500", str.tostring(index, "+0.0;-0.0") + "%")
+    row(t, 3, "Average stock", str.tostring(average, "+0.0;-0.0") + "%")
+    row(t, 4, "Technology", str.tostring(tech, "+0.0;-0.0") + "%")

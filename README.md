@@ -31,8 +31,8 @@ The index can hide what most stocks are doing.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 6 | Rotation | What's really moving the index? | Next |
-| 7 | Volatility | What does the price of protection tell you? | Planned |
+| 6 | [Rotation](lessons/06-rotation.md) | What's really moving the index? | [Under the index](models/06-under-the-index.md) |
+| 7 | Volatility | What does the price of protection tell you? | Next |
 
 ### Topic 4: The economy
 
