@@ -66,8 +66,8 @@ From understanding to judgement.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 15 | Building a view | How do you make a view you can prove wrong? | Next |
-| 16 | Managing risk | How do good traders survive being wrong half the time? | Planned |
+| 15 | [Building a view](lessons/15-building-a-view.md) | How do you make a view you can prove wrong? | Not needed. Use [your own log](claims/my-views.md) |
+| 16 | Managing risk | How do good traders survive being wrong half the time? | Next |
 
 ## What to check next
 
@@ -83,6 +83,6 @@ From understanding to judgement.
 
 - **[lessons](lessons/)**: one idea at a time, in plain language.
 - **[models](models/)**: TradingView scripts, each with a page on how to read it and when it misleads.
-- **[claims](claims/)**: calls with a date and a number on them, and what happened next.
+- **[claims](claims/)**: calls with a date and a number on them, and what happened next. Your own go in [my-views](claims/my-views.md).
 
 These are study notes, not financial advice.
