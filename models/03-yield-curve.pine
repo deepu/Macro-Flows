@@ -1,0 +1,52 @@
+//@version=6
+// Macro-Flows, Model 3: the yield curve, and which end is moving it
+// Open a TVC:US02Y chart (daily or weekly), paste this into the Pine Editor and choose "Add to chart".
+// How to read it: models/03-yield-curve.md
+indicator("MF3: Yield curve", "MF3 Curve", overlay = false)
+
+longSym = input.string("TVC:US30Y", "Long end", options = ["TVC:US30Y", "TVC:US10Y"])
+back    = input.int(20, "Compare with this many bars ago", minval = 1)
+minMove = input.float(5, "Ignore curve moves smaller than (bps)", minval = 0)
+warnBps = input.float(25, "Level to watch (bps)")
+
+shortY = request.security("TVC:US02Y", timeframe.period, close)
+longY  = request.security(longSym, timeframe.period, close)
+curve  = 100.0 * (longY - shortY)
+
+dShort = 100.0 * (shortY - shortY[back])
+dLong  = 100.0 * (longY - longY[back])
+dCurve = curve - curve[back]
+
+// Which way did the curve move, and were yields rising or falling overall?
+rising = dShort + dLong > 0
+kind = na(dCurve) or math.abs(dCurve) < minMove ? 0 : dCurve < 0 ? (rising ? 1 : 2) : (rising ? 3 : 4)
+
+name = switch kind
+    1 => "Flatter, yields rising"
+    2 => "Flatter, yields falling"
+    3 => "Steeper, yields rising"
+    4 => "Steeper, yields falling"
+    => "No clear move"
+
+col = switch kind
+    1 => #f47230
+    2 => #257de0
+    3 => #f2a600
+    4 => #00b894
+    => color.gray
+
+plot(curve, "Curve (bps)", col, 2, plot.style_columns)
+plot(warnBps, "Level to watch", color.gray, 1)
+plot(0, "Zero", chart.fg_color, 1)
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 5, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Curve now, bps", str.tostring(curve, "0"))
+    row(t, 1, "Short end moved, bps", str.tostring(dShort, "0"))
+    row(t, 2, "Long end moved, bps", str.tostring(dLong, "0"))
+    row(t, 3, "Pattern", name)

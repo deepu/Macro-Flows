@@ -4,23 +4,43 @@ A place to learn macro by rebuilding it. The starting point is [Capital Flows Re
 
 ## Start here
 
-1. **[Is the 2-year actually restrictive?](lessons/01-real-rates.md)** Then try [Model 1](models/01-real-2-year.md).
-2. **[What has the market already priced for the Fed?](lessons/02-priced-for-the-fed.md)** Then try [Model 2](models/02-priced-for-the-fed.md).
+Read in order if you're new. Each lesson takes about 10 minutes, ends with questions and has a model to try.
 
-Each takes about 10 minutes and ends with questions.
+### Topic 1: Interest rates
 
-## The map
+The price of money. Everything else builds on this.
 
-| | Idea | Needs | Lesson | Model |
-|---|---|---|---|---|
-| 1 | Real rates: what a yield is worth after inflation | nothing | [Ready](lessons/01-real-rates.md) | [Ready](models/01-real-2-year.md) |
-| 2 | What the market has already priced for the Fed | 1 | [Ready](lessons/02-priced-for-the-fed.md) | [Ready](models/02-priced-for-the-fed.md) |
-| 3 | The yield curve: why short and long rates move differently | 1, 2 | Next | |
-| 4 | When stocks and yields move together, and when they don't | 1 | Planned | |
-| 5 | The dollar and real rates | 1, 4 | Planned | |
-| 6 | What's moving the index: rates, the dollar and rotation | 3, 4, 5 | Planned | |
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 1 | [Real rates](lessons/01-real-rates.md) | Is the 2-year actually restrictive? | [Real 2-year](models/01-real-2-year.md) |
+| 2 | [Priced for the Fed](lessons/02-priced-for-the-fed.md) | What has the market already priced? | [Hike odds and expected peak](models/02-priced-for-the-fed.md) |
+| 3 | [The yield curve](lessons/03-yield-curve.md) | Why do short and long rates move differently? | [Curve and which end moved](models/03-yield-curve.md) |
 
-The order is a suggestion. It changes when a question comes up that matters more.
+### Topic 2: How markets connect
+
+Rates don't move alone.
+
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 4 | Stocks and yields | When do they move together, and when don't they? | Next |
+| 5 | The dollar | Why does it follow real rates, and when does it stop? | Planned |
+
+### Topic 3: Inside the stock market
+
+The index can hide what most stocks are doing.
+
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 6 | Rotation | What's really moving the index? | Planned |
+| 7 | Volatility | What does the price of protection tell you? | Planned |
+
+### Topic 4: The economy
+
+Where the numbers come from, and which ones matter.
+
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 8 | Economic data | Which releases move rates, and why? | Planned |
 
 ## What's in each folder
 

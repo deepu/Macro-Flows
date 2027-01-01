@@ -23,7 +23,7 @@
 - **Green well above orange, as now:** the market expects inflation to fall. Watch which one moves to close the gap.
 - **Blue and orange jump on the first day of a month:** that's a new inflation number, not a market move.
 
-The curve view shows the 30-year yield minus the 2-year, 60bps at the close. The grey line at 25bps is the level below which, he says, new highs in the 2-year have often marked the end of the move. We haven't tested that yet. It belongs to Lesson 3.
+The curve view shows the 30-year yield minus the 2-year, 60bps at the close. The grey line at 25bps is the level below which, he says, new highs in the 2-year have often marked the end of the move. We test that in [Lesson 3](../lessons/03-yield-curve.md).
 
 ## When it misleads
 
