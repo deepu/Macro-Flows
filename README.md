@@ -4,15 +4,18 @@ A place to learn macro by rebuilding it. The starting point is [Capital Flows Re
 
 ## Start here
 
-**[Lesson 1: Is the 2-year actually restrictive?](lessons/01-real-rates.md)** About 10 minutes. Then put [Model 1](models/01-real-2-year.md) on a chart and try the questions at the end.
+1. **[Is the 2-year actually restrictive?](lessons/01-real-rates.md)** Then try [Model 1](models/01-real-2-year.md).
+2. **[What has the market already priced for the Fed?](lessons/02-priced-for-the-fed.md)** Then try [Model 2](models/02-priced-for-the-fed.md).
+
+Each takes about 10 minutes and ends with questions.
 
 ## The map
 
 | | Idea | Needs | Lesson | Model |
 |---|---|---|---|---|
 | 1 | Real rates: what a yield is worth after inflation | nothing | [Ready](lessons/01-real-rates.md) | [Ready](models/01-real-2-year.md) |
-| 2 | What the market has already priced for the Fed | 1 | Next | |
-| 3 | The yield curve: why short and long rates move differently | 1, 2 | Planned | |
+| 2 | What the market has already priced for the Fed | 1 | [Ready](lessons/02-priced-for-the-fed.md) | [Ready](models/02-priced-for-the-fed.md) |
+| 3 | The yield curve: why short and long rates move differently | 1, 2 | Next | |
 | 4 | When stocks and yields move together, and when they don't | 1 | Planned | |
 | 5 | The dollar and real rates | 1, 4 | Planned | |
 | 6 | What's moving the index: rates, the dollar and rotation | 3, 4, 5 | Planned | |

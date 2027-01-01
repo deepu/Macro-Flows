@@ -1,0 +1,46 @@
+//@version=6
+// Macro-Flows, Model 2: what the market has already priced for the Fed
+// Open a TVC:US02Y chart (daily), paste this into the Pine Editor and choose "Add to chart".
+// How to read it, and when to change the contract: models/02-priced-for-the-fed.md
+indicator("MF2: Priced for the Fed", "MF2 Fed pricing", overlay = false)
+
+view    = input.string("Expected peak", "What to show", options = ["Expected peak", "Hikes priced by the next meeting"])
+meetSym = input.string("CBOT:ZQG2027", "Fed funds contract after the next meeting", tooltip = "Pick the first full month after the meeting with no meeting of its own. February 2027 covers the January 27 decision.")
+stepBps = input.float(25, "Size of one hike (bps)")
+level   = input.float(4.91, "Peak level to watch (%)")
+
+// A futures price of 95.64 means an expected rate of 100 - 95.64 = 4.36%
+rate(string sym) =>
+    100.0 - request.security(sym, timeframe.period, close, ignore_invalid_symbol = true)
+
+fedRate = request.security("FRED:DFF", timeframe.period, close)
+us2y    = request.security("TVC:US02Y", timeframe.period, close)
+meeting = rate(meetSym)
+hikes   = 100.0 * (meeting - fedRate) / stepBps
+
+// Expected peak: the highest rate across three-month SOFR futures, 2027 to 2029
+h27 = rate("CME:SR3H2027"), m27 = rate("CME:SR3M2027"), u27 = rate("CME:SR3U2027"), z27 = rate("CME:SR3Z2027")
+h28 = rate("CME:SR3H2028"), m28 = rate("CME:SR3M2028"), u28 = rate("CME:SR3U2028"), z28 = rate("CME:SR3Z2028")
+m29 = rate("CME:SR3M2029"), z29 = rate("CME:SR3Z2029")
+peak = math.max(math.max(h27, m27, u27, z27), math.max(h28, m28, u28, z28), math.max(m29, z29))
+
+isPeak = view == "Expected peak"
+plot(isPeak ? peak : na, "Expected peak %", #f47230, 2)
+plot(isPeak ? us2y : na, "2-year yield %", #257de0, 2)
+plot(isPeak ? fedRate : na, "Fed rate now %", color.gray, 1)
+plot(isPeak ? na : hikes, "Hikes priced", #f47230, 2)
+plot(isPeak ? level : 1, "Reference line", color.new(color.gray, 40), 1)
+
+// Readout
+row(table t, int r, string name, float v, string fmt) =>
+    table.cell(t, 0, r, name, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, na(v) ? "n/a" : str.tostring(v, fmt), text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Fed rate now %", fedRate, "0.00")
+    row(t, 1, "Hikes priced by next meeting", hikes, "0.00")
+    row(t, 2, "If they hike, contract moves (bps)", stepBps - 100.0 * (meeting - fedRate), "0")
+    row(t, 3, "If they skip, contract moves (bps)", -100.0 * (meeting - fedRate), "0")
+    row(t, 4, "Expected peak %", peak, "0.00")
+    row(t, 5, "After the peak, by end 2029 (bps)", 100.0 * (z29 - peak), "0")

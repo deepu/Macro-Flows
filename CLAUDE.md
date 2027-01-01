@@ -9,7 +9,8 @@ Someone near the beginning in macro but at ease with code and products. Explain 
 ## How it grows
 
 - A new post adds at most one lesson. Add a model only when a claim needs testing.
-- He sets the pace. Don't start the next lesson until he has explained the last one back and had it corrected.
+- He sets the pace. Ask him to explain each lesson back, but don't hold up the next one if he wants to move on.
+- Commit straight to `main`. This is a personal repo, so no branches or pull requests.
 - Lessons follow the shape of Lesson 1: short answer, concept, his reasoning, the best case against it, a model to try, questions, explain it back.
 - Keep the map in `README.md` current.
 
@@ -26,4 +27,7 @@ Someone near the beginning in macro but at ease with code and products. Explain 
 - Run every model on live data before committing it, and take figures from that run.
 - **Line up dates before comparing markets.** On a stock chart, TradingView returns the previous day's Treasury yield. This already caused one wrong result: the link between stocks and the 2-year looked like 0.5bps per 1% when it is about 2. Join by calendar date, and test a one-day shift each way.
 - Monthly FRED series on TradingView appear before their real release date. Don't backtest on them without a lag.
-- Inflation swaps and Fed pricing aren't available to us. Name the stand-in when you use one.
+- Inflation swaps aren't available to us. Name the stand-in when you use one.
+- Fed pricing is available through TradingView: Fed funds futures (`CBOT:ZQ...`) and three-month SOFR futures (`CME:SR3...`). His expected peak is the highest SOFR futures rate, and it matches ours.
+- The TradingView connection has a daily limit on calls. Combine requests into one script.
+- `input.symbol()` in a script failed when run through the connection. Use `input.string()`.
