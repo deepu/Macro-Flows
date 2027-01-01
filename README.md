@@ -67,7 +67,7 @@ From understanding to judgement.
 | | Lesson | The question | Model |
 |---|---|---|---|
 | 15 | [Building a view](lessons/15-building-a-view.md) | How do you make a view you can prove wrong? | Not needed. Use [your own log](claims/my-views.md) |
-| 16 | Managing risk | How do good traders survive being wrong half the time? | Next |
+| 16 | [Managing risk](lessons/16-managing-risk.md) | How do good traders survive being wrong half the time? | Not needed |
 
 ## What to check next
 
