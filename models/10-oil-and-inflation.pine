@@ -1,0 +1,31 @@
+//@version=6
+// Macro-Flows, Model 10: is inflation coming from energy, or from everything else?
+// Open a MONTHLY chart of FRED:CPIAUCSL, paste this into the Pine Editor and choose "Add to chart".
+// How to read it: models/10-oil-and-inflation.md
+indicator("MF10: Oil and inflation", "MF10 Inflation", overlay = false)
+
+gapLine = input.float(1.0, "Call it an energy gap above (points)", step = 0.25)
+
+yoy(string sym) => request.security(sym, "M", 100.0 * (close / close[12] - 1))
+
+headline = yoy("FRED:CPIAUCSL")
+core     = yoy("FRED:CPILFESL")
+oil      = yoy("TVC:USOIL")
+gap      = headline - core
+
+plot(headline, "Headline inflation %", #f47230, 2)
+plot(core, "Core inflation %", #257de0, 2)
+plot(2, "Fed's goal", color.gray, 1)
+bgcolor(gap > gapLine ? color.new(#f2a600, 85) : na, title = "Energy gap")
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 5, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Headline inflation", str.tostring(headline, "0.0") + "%")
+    row(t, 1, "Core inflation", str.tostring(core, "0.0") + "%")
+    row(t, 2, "Gap, points", str.tostring(gap, "+0.0;-0.0"))
+    row(t, 3, "Oil, over the year", str.tostring(oil, "+0;-0") + "%")

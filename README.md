@@ -30,7 +30,7 @@ Rates don't move alone.
 |---|---|---|---|
 | 4 | [Stocks and yields](lessons/04-stocks-and-yields.md) | When do they move together, and when don't they? | [The link, and types of day](models/04-stocks-and-yields.md) |
 | 5 | [The dollar](lessons/05-dollar-and-rates.md) | Why does it follow rates, and when does it stop? | [Does the dollar give back its gains?](models/05-dollar-and-rates.md) |
-| 11 | Credit | What do lenders to risky companies know? | Planned |
+| 11 | Credit | What do lenders to risky companies know? | Next |
 | 12 | Gold | Why did it fall in 2026, when people call it a safe haven? | Planned |
 | 13 | The yen | Why does borrowing in Japan move markets everywhere? | Planned |
 
@@ -50,7 +50,7 @@ Where the numbers come from, and which ones matter.
 | | Lesson | The question | Model |
 |---|---|---|---|
 | 8 | [Economic data](lessons/08-economic-data.md) | Which releases move rates, and why? | [Release days](models/08-release-days.md) |
-| 10 | Oil and inflation | Why does oil move everything, and when doesn't it last? | Next |
+| 10 | [Oil and inflation](lessons/10-oil-and-inflation.md) | Why does oil move everything, and when doesn't it last? | [Energy, or everything?](models/10-oil-and-inflation.md) |
 
 ### Topic 5: India
 
