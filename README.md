@@ -23,7 +23,7 @@ Rates don't move alone.
 | | Lesson | The question | Model |
 |---|---|---|---|
 | 4 | [Stocks and yields](lessons/04-stocks-and-yields.md) | When do they move together, and when don't they? | [The link, and types of day](models/04-stocks-and-yields.md) |
-| 5 | The dollar | Why does it follow real rates, and when does it stop? | Next |
+| 5 | [The dollar](lessons/05-dollar-and-rates.md) | Why does it follow rates, and when does it stop? | [Does the dollar give back its gains?](models/05-dollar-and-rates.md) |
 
 ### Topic 3: Inside the stock market
 
@@ -31,7 +31,7 @@ The index can hide what most stocks are doing.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 6 | Rotation | What's really moving the index? | Planned |
+| 6 | Rotation | What's really moving the index? | Next |
 | 7 | Volatility | What does the price of protection tell you? | Planned |
 
 ### Topic 4: The economy

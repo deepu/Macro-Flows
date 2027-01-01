@@ -25,7 +25,7 @@ Someone near the beginning in macro but at ease with code and products. Explain 
 ## Checking numbers
 
 - Run every model on live data before committing it, and take figures from that run.
-- **Line up dates before comparing markets.** On a stock chart, TradingView returns the previous day's Treasury yield. This already caused one wrong result: the link between stocks and the 2-year looked like 0.5bps per 1% when it is about 2. Join by calendar date, and test a one-day shift each way.
+- **Line up dates before comparing markets.** On a stock chart, TradingView returns the previous day's Treasury yield. This already caused one wrong result: the link between stocks and the 2-year looked like 0.5bps per 1% when it is about 2. Join by calendar date, and test a one-day shift each way. On a yield chart, the S&P 500, sector funds and `FX:` pairs line up, but `TVC:DXY` and FRED series arrive a day late.
 - Monthly FRED series on TradingView appear before their real release date. Don't backtest on them without a lag.
 - Inflation swaps aren't available to us. Name the stand-in when you use one.
 - Fed pricing is available through TradingView: Fed funds futures (`CBOT:ZQ...`) and three-month SOFR futures (`CME:SR3...`). His expected peak is the highest SOFR futures rate, and it matches ours.

@@ -1,0 +1,39 @@
+//@version=6
+// Macro-Flows, Model 5: is the dollar still following US yields?
+// Open a TVC:US02Y chart (daily), paste this into the Pine Editor and choose "Add to chart".
+// The dollar index is rebuilt from its six currency pairs, because TVC:DXY arrives a day late on a yield chart.
+// How to read it: models/05-dollar-and-rates.md
+indicator("MF5: Dollar and rates", "MF5 Dollar", overlay = false)
+
+window = input.int(40, "Days to add up", minval = 10)
+
+f(string sym) => request.security(sym, timeframe.period, close)
+
+us2y = f("TVC:US02Y")
+de2y = f("TVC:DE02Y")
+
+// Public formula for the dollar index: fixed weights on six currencies
+dollar = 50.14348112 * math.pow(f("FX:EURUSD"), -0.576) * math.pow(f("FX:USDJPY"), 0.136) * math.pow(f("FX:GBPUSD"), -0.119) * math.pow(f("FX:USDCAD"), 0.091) * math.pow(f("FX:USDSEK"), 0.042) * math.pow(f("FX:USDCHF"), 0.036)
+
+dy = 100.0 * (us2y - us2y[1])
+dd = 100.0 * (dollar / dollar[1] - 1)
+
+onUp   = math.sum(dy > 0 ? dd : 0.0, window)
+onDown = math.sum(dy < 0 ? dd : 0.0, window)
+gap    = 100.0 * (us2y - de2y)
+
+plot(onUp, "Dollar on days the 2-year rose (%)", #257de0, 2)
+plot(onDown, "Dollar on days the 2-year fell (%)", #f47230, 2)
+plot(0, "Zero", chart.fg_color, 1)
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 6, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Dollar index", str.tostring(dollar, "0.0"))
+    row(t, 1, "On days the 2-year rose", str.tostring(onUp, "+0.0;-0.0") + "%")
+    row(t, 2, "On days the 2-year fell", str.tostring(onDown, "+0.0;-0.0") + "%")
+    row(t, 3, "US minus German 2-year, bps", str.tostring(gap, "0"))
