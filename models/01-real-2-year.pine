@@ -1,0 +1,48 @@
+//@version=6
+// Macro-Flows, Model 1: the 2-year yield after inflation
+// Open a TVC:US02Y chart (daily or weekly), paste this into the Pine Editor and choose "Add to chart".
+// How to read it: models/01-real-2-year.md
+indicator("MF1: Real 2-year", "MF1 Real 2Y", overlay = false)
+
+view     = input.string("Real 2-year", "What to show", options = ["Real 2-year", "Curve (30Y minus 2Y)"])
+showCpi  = input.bool(true, "After core CPI")
+showPce  = input.bool(true, "After core PCE (the Fed's preferred gauge)")
+showTips = input.bool(true, "5-year inflation-protected yield (market's own real rate)")
+warnBps  = input.float(25, "Curve level to watch (bps)")
+
+// Inflation: change from a year earlier, in percent. Monthly data, so it moves in steps.
+yoy(string sym) =>
+    request.security(sym, "M", 100.0 * (close / close[12] - 1))
+
+us2y    = request.security("TVC:US02Y", timeframe.period, close)
+us30y   = request.security("TVC:US30Y", timeframe.period, close)
+tips5   = request.security("FRED:DFII5", timeframe.period, close)
+fedRate = request.security("FRED:DFF", timeframe.period, close)
+coreCpi = yoy("FRED:CPILFESL")
+corePce = yoy("FRED:PCEPILFE")
+
+realCpi    = us2y - coreCpi
+realPce    = us2y - corePce
+realPolicy = fedRate - corePce
+curveBps   = 100.0 * (us30y - us2y)
+
+isReal = view == "Real 2-year"
+plot(isReal and showCpi ? realCpi : na, "2Y after core CPI", #257de0, 2)
+plot(isReal and showPce ? realPce : na, "2Y after core PCE", #f47230, 2)
+plot(isReal and showTips ? tips5 : na, "5Y inflation-protected yield", #00b894, 2)
+plot(isReal ? na : curveBps, "30Y minus 2Y (bps)", #257de0, 2)
+plot(isReal ? 0 : warnBps, "Reference line", color.gray, 1)
+
+// Readout
+row(table t, int r, string name, float v, string fmt) =>
+    table.cell(t, 0, r, name, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, na(v) ? "n/a" : str.tostring(v, fmt), text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 7, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "2-year yield %", us2y, "0.00")
+    row(t, 1, "after core CPI", realCpi, "0.00")
+    row(t, 2, "after core PCE", realPce, "0.00")
+    row(t, 3, "5Y inflation-protected", tips5, "0.00")
+    row(t, 4, "Fed rate after core PCE", realPolicy, "0.00")
+    row(t, 5, "30Y minus 2Y, bps", curveBps, "0")
