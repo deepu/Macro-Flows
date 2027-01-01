@@ -32,7 +32,7 @@ The index can hide what most stocks are doing.
 | | Lesson | The question | Model |
 |---|---|---|---|
 | 6 | [Rotation](lessons/06-rotation.md) | What's really moving the index? | [Under the index](models/06-under-the-index.md) |
-| 7 | Volatility | What does the price of protection tell you? | Next |
+| 7 | [Volatility](lessons/07-price-of-protection.md) | What does the price of protection tell you? | [Cheap or expensive?](models/07-price-of-protection.md) |
 
 ### Topic 4: The economy
 
@@ -40,7 +40,7 @@ Where the numbers come from, and which ones matter.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 8 | Economic data | Which releases move rates, and why? | Planned |
+| 8 | Economic data | Which releases move rates, and why? | Next |
 
 ## What's in each folder
 
