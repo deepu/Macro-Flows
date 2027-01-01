@@ -1,0 +1,43 @@
+//@version=6
+// Macro-Flows, Model 9: what a move in yields does to a bond's price
+// Open a TVC:US02Y chart (daily), paste this into the Pine Editor and choose "Add to chart".
+// How to read it: models/09-bond-prices.md
+indicator("MF9: Bond prices", "MF9 Bonds", overlay = false)
+
+year = input.int(252, "Trading days in the holding period", minval = 20)
+
+f(string sym) => request.security(sym, timeframe.period, close) / 100.0
+
+// Price change, in %, for each 1-point rise in yield (a bond bought at face value, paying twice a year)
+duration(float y, float years) => (1 - math.pow(1 + y / 2, -2 * years)) / y
+
+// Result of buying a bond a year ago: a year's income plus the change in price
+result(float y, float years) =>
+    c = y[year]
+    left = 2 * (years - 1)
+    price = c / y * (1 - math.pow(1 + y / 2, -left)) + math.pow(1 + y / 2, -left)
+    100 * (price - 1 + c)
+
+y2  = f("TVC:US02Y")
+y10 = f("TVC:US10Y")
+y30 = f("TVC:US30Y")
+
+r2  = result(y2, 2)
+r10 = result(y10, 10)
+r30 = result(y30, 30)
+
+plot(r2, "2-year bond", #257de0, 2)
+plot(r10, "10-year bond", #9a9a9a, 2)
+plot(r30, "30-year bond", #f47230, 2)
+plot(0, "Zero", chart.fg_color, 1)
+
+// Readout
+cell(table t, int c, int r, string v) =>
+    table.cell(t, c, r, v, text_color = chart.fg_color, text_halign = c == 0 ? text.align_left : text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 4, 5, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    cell(t, 1, 0, "2-year"), cell(t, 2, 0, "10-year"), cell(t, 3, 0, "30-year")
+    cell(t, 0, 1, "Yield now"), cell(t, 1, 1, str.tostring(100 * y2, "0.00") + "%"), cell(t, 2, 1, str.tostring(100 * y10, "0.00") + "%"), cell(t, 3, 1, str.tostring(100 * y30, "0.00") + "%")
+    cell(t, 0, 2, "Lost per 1-point rise"), cell(t, 1, 2, str.tostring(duration(y2, 2), "0.0") + "%"), cell(t, 2, 2, str.tostring(duration(y10, 10), "0.0") + "%"), cell(t, 3, 2, str.tostring(duration(y30, 30), "0.0") + "%")
+    cell(t, 0, 3, "Result over the last year"), cell(t, 1, 3, str.tostring(r2, "+0.0;-0.0") + "%"), cell(t, 2, 3, str.tostring(r10, "+0.0;-0.0") + "%"), cell(t, 3, 3, str.tostring(r30, "+0.0;-0.0") + "%")

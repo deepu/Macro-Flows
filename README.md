@@ -4,7 +4,10 @@ A place to learn macro by rebuilding it. The starting point is [Capital Flows Re
 
 ## Start here
 
-Read in order if you're new, one or two at a sitting. Each lesson takes about 10 minutes, ends with questions and has a model to try. Lesson 8 ends by walking one piece of news through all eight.
+Read in number order if you're new, one or two at a sitting. Each lesson takes about 10 minutes and ends with questions. Most have a model to try.
+
+- **Lessons 1 to 8** follow his 2027 outlook. Lesson 8 ends by walking one piece of news through all eight.
+- **Lessons 9 to 16** fill in the basics behind it, mostly from his free primers.
 
 **Short on time?** Read 1, 2 and 4. They carry most of the rest.
 
@@ -17,6 +20,7 @@ The price of money. Everything else builds on this.
 | 1 | [Real rates](lessons/01-real-rates.md) | Is the 2-year actually restrictive? | [Real 2-year](models/01-real-2-year.md) |
 | 2 | [Priced for the Fed](lessons/02-priced-for-the-fed.md) | What has the market already priced? | [Hike odds and expected peak](models/02-priced-for-the-fed.md) |
 | 3 | [The yield curve](lessons/03-yield-curve.md) | Why do short and long rates move differently? | [Curve and which end moved](models/03-yield-curve.md) |
+| 9 | [Bond prices](lessons/09-bond-prices.md) | Why do bonds lose money when yields rise? | [What a year in bonds paid](models/09-bond-prices.md) |
 
 ### Topic 2: How markets connect
 
@@ -26,6 +30,9 @@ Rates don't move alone.
 |---|---|---|---|
 | 4 | [Stocks and yields](lessons/04-stocks-and-yields.md) | When do they move together, and when don't they? | [The link, and types of day](models/04-stocks-and-yields.md) |
 | 5 | [The dollar](lessons/05-dollar-and-rates.md) | Why does it follow rates, and when does it stop? | [Does the dollar give back its gains?](models/05-dollar-and-rates.md) |
+| 11 | Credit | What do lenders to risky companies know? | Planned |
+| 12 | Gold | Why did it fall in 2026, when people call it a safe haven? | Planned |
+| 13 | The yen | Why does borrowing in Japan move markets everywhere? | Planned |
 
 ### Topic 3: Inside the stock market
 
@@ -43,6 +50,24 @@ Where the numbers come from, and which ones matter.
 | | Lesson | The question | Model |
 |---|---|---|---|
 | 8 | [Economic data](lessons/08-economic-data.md) | Which releases move rates, and why? | [Release days](models/08-release-days.md) |
+| 10 | Oil and inflation | Why does oil move everything, and when doesn't it last? | Next |
+
+### Topic 5: India
+
+What all this means from here.
+
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 14 | India | How does US macro reach Nifty and the rupee? | Planned |
+
+### Topic 6: Using it
+
+From understanding to judgement.
+
+| | Lesson | The question | Model |
+|---|---|---|---|
+| 15 | Building a view | How do you make a view you can prove wrong? | Planned |
+| 16 | Managing risk | How do good traders survive being wrong half the time? | Planned |
 
 ## What to check next
 
