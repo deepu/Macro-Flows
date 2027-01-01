@@ -16,3 +16,5 @@
 **Claim 1.** He did allow for a small push higher, and said the Fed's expected peak going above 4.91% could cause one. That happened on December 31. But the dollar had already closed above his range on December 29 and 30, before the peak moved. So we count this one as broken.
 
 Claims 1 and 2 pull in different directions. The range breaking upward doesn't rule out a later fall, but it does mean the "small" upside has been larger than he expected.
+
+**Claim 3, January 1, 2027.** In our data, the 2026 high close was 163.84 on July 28. Japan started buying yen two days later, and the dollar fell to 153.5 by mid-September. So his target sits right where Japan stepped in last time. See [Lesson 13](../lessons/13-yen.md).

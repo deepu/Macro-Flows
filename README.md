@@ -32,7 +32,7 @@ Rates don't move alone.
 | 5 | [The dollar](lessons/05-dollar-and-rates.md) | Why does it follow rates, and when does it stop? | [Does the dollar give back its gains?](models/05-dollar-and-rates.md) |
 | 11 | [Credit](lessons/11-credit.md) | What do lenders to risky companies know? | Waiting to be tested |
 | 12 | [Gold](lessons/12-gold.md) | Why did it fall in 2026, when people call it a safe haven? | Waiting to be tested |
-| 13 | The yen | Why does borrowing in Japan move markets everywhere? | Next |
+| 13 | [The yen](lessons/13-yen.md) | Why does borrowing in Japan move markets everywhere? | Waiting to be tested |
 
 ### Topic 3: Inside the stock market
 
@@ -58,7 +58,7 @@ What all this means from here.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 14 | India | How does US macro reach Nifty and the rupee? | Planned |
+| 14 | India | How does US macro reach Nifty and the rupee? | Next |
 
 ### Topic 6: Using it
 
@@ -74,6 +74,7 @@ From understanding to judgement.
 | Date | What | Where |
 |---|---|---|
 | Jan 13 | US inflation. His main trigger for rates, and the first test for the dollar | [Rates claims](claims/2026-12-28-part-1-rates.md), [dollar claims](claims/2026-12-29-part-2-dollar.md), [stocks claims](claims/2026-12-30-part-3-stocks.md) |
+| Jan 22 | Bank of Japan decision. Watch for a surprise, not just a rate rise | [Lesson 13](lessons/13-yen.md), [dollar claims](claims/2026-12-29-part-2-dollar.md) |
 | Jan 27 | Fed decision | [Rates claims](claims/2026-12-28-part-1-rates.md) |
 | Feb 5 | His warning signal for stocks runs out | [Stocks claims](claims/2026-12-30-part-3-stocks.md) |
 | Mar 31 | Curve, dollar, yen and protection calls | All three logs |
