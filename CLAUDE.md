@@ -13,6 +13,8 @@ Someone near the beginning in macro but at ease with code and products. Explain 
 - Commit straight to `main`. This is a personal repo, so no branches or pull requests.
 - Lessons follow the shape of Lesson 1: short answer, concept, his reasoning, the best case against it, a model to try, questions, explain it back.
 - Keep the map in `README.md` current.
+- The first eight lessons cover his three-part 2027 outlook. New lessons join one of the four topics, or start a new one.
+- When a claim's date arrives, update its status with a dated note, and the "What to check next" table in `README.md`.
 
 ## Rules
 

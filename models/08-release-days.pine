@@ -1,0 +1,46 @@
+//@version=6
+// Macro-Flows, Model 8: how much does the 2-year move on release days?
+// Open a TVC:US02Y chart (daily), paste this into the Pine Editor and choose "Add to chart".
+// How to read it, and how to add new dates: models/08-release-days.md
+indicator("MF8: Release days", "MF8 Releases", overlay = false)
+
+which = input.string("Inflation (CPI)", "Release", options = ["Inflation (CPI)", "Jobs (payrolls)", "Core PCE", "Fed decision"])
+extra = input.string("", "Add dates (yyyy-MM-dd, separated by commas)")
+start = input.time(timestamp("2026-01-01"), "Count from")
+
+cpi  = "2026-01-13,2026-02-13,2026-03-11,2026-04-10,2026-05-12,2026-06-10,2026-07-14,2026-08-12,2026-09-11,2026-10-14,2026-11-10,2026-12-10,2027-01-13"
+jobs = "2026-01-09,2026-02-11,2026-03-06,2026-04-03,2026-05-08,2026-06-05,2026-07-02,2026-08-07,2026-09-04,2026-10-02,2026-11-06,2026-12-04,2027-01-08"
+pce  = "2026-01-22,2026-02-20,2026-03-13,2026-04-09,2026-04-30,2026-05-28,2026-06-25,2026-07-30,2026-08-26,2026-09-30,2026-10-29,2026-11-25,2026-12-23,2027-01-28"
+fed  = "2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17"
+
+dates = (which == "Inflation (CPI)" ? cpi : which == "Jobs (payrolls)" ? jobs : which == "Core PCE" ? pce : fed) + "," + extra
+
+// Bars can be stamped late the evening before, so shift four hours to get the right date
+today   = str.format_time(time + 4 * 60 * 60 * 1000, "yyyy-MM-dd", "UTC")
+yieldNow = request.security("TVC:US02Y", timeframe.period, close)
+move    = 100.0 * (yieldNow - yieldNow[1])
+counted = time >= start and not na(move)
+isDay   = counted and str.contains(dates, today)
+
+nDay   = ta.cum(isDay ? 1 : 0)
+nOther = ta.cum(counted and not isDay ? 1 : 0)
+avgDay   = ta.cum(isDay ? math.abs(move) : 0) / nDay
+avgOther = ta.cum(counted and not isDay ? math.abs(move) : 0) / nOther
+lastMove = ta.valuewhen(isDay, move, 0)
+lastDate = ta.valuewhen(isDay, time + 4 * 60 * 60 * 1000, 0)
+
+plot(move, "Other days", color.new(color.gray, 55), 1, plot.style_columns)
+plot(isDay ? move : na, "Release days", #f47230, 3, plot.style_columns)
+plot(0, "Zero", chart.fg_color, 1)
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 5, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, which, str.tostring(nDay, "0") + " days")
+    row(t, 1, "Average move, release days", str.tostring(avgDay, "0.0") + "bps")
+    row(t, 2, "Average move, other days", str.tostring(avgOther, "0.0") + "bps")
+    row(t, 3, "Latest, " + str.format_time(lastDate, "d MMM", "UTC"), str.tostring(lastMove, "+0.0;-0.0") + "bps")

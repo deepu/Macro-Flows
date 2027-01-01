@@ -4,7 +4,9 @@ A place to learn macro by rebuilding it. The starting point is [Capital Flows Re
 
 ## Start here
 
-Read in order if you're new. Each lesson takes about 10 minutes, ends with questions and has a model to try.
+Read in order if you're new, one or two at a sitting. Each lesson takes about 10 minutes, ends with questions and has a model to try. Lesson 8 ends by walking one piece of news through all eight.
+
+**Short on time?** Read 1, 2 and 4. They carry most of the rest.
 
 ### Topic 1: Interest rates
 
@@ -40,7 +42,16 @@ Where the numbers come from, and which ones matter.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 8 | Economic data | Which releases move rates, and why? | Next |
+| 8 | [Economic data](lessons/08-economic-data.md) | Which releases move rates, and why? | [Release days](models/08-release-days.md) |
+
+## What to check next
+
+| Date | What | Where |
+|---|---|---|
+| Jan 13 | US inflation. His main trigger for rates, and the first test for the dollar | [Rates claims](claims/2026-12-28-part-1-rates.md), [dollar claims](claims/2026-12-29-part-2-dollar.md), [stocks claims](claims/2026-12-30-part-3-stocks.md) |
+| Jan 27 | Fed decision | [Rates claims](claims/2026-12-28-part-1-rates.md) |
+| Feb 5 | His warning signal for stocks runs out | [Stocks claims](claims/2026-12-30-part-3-stocks.md) |
+| Mar 31 | Curve, dollar, yen and protection calls | All three logs |
 
 ## What's in each folder
 
