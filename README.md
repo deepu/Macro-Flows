@@ -31,8 +31,8 @@ Rates don't move alone.
 | 4 | [Stocks and yields](lessons/04-stocks-and-yields.md) | When do they move together, and when don't they? | [The link, and types of day](models/04-stocks-and-yields.md) |
 | 5 | [The dollar](lessons/05-dollar-and-rates.md) | Why does it follow rates, and when does it stop? | [Does the dollar give back its gains?](models/05-dollar-and-rates.md) |
 | 11 | [Credit](lessons/11-credit.md) | What do lenders to risky companies know? | Waiting to be tested |
-| 12 | Gold | Why did it fall in 2026, when people call it a safe haven? | Next |
-| 13 | The yen | Why does borrowing in Japan move markets everywhere? | Planned |
+| 12 | [Gold](lessons/12-gold.md) | Why did it fall in 2026, when people call it a safe haven? | Waiting to be tested |
+| 13 | The yen | Why does borrowing in Japan move markets everywhere? | Next |
 
 ### Topic 3: Inside the stock market
 
