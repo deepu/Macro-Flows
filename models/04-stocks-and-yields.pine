@@ -1,0 +1,41 @@
+//@version=6
+// Macro-Flows, Model 4: are stocks and yields moving together?
+// Open a TVC:US02Y chart (daily), paste this into the Pine Editor and choose "Add to chart".
+// Keep it on the yield chart. On a stock chart the dates slip by a day and the link vanishes.
+// How to read it: models/04-stocks-and-yields.md
+indicator("MF4: Stocks and yields", "MF4 Link", overlay = false)
+
+stockSym = input.string("SP:SPX", "Stock index")
+window   = input.int(40, "Days to compare", minval = 10)
+bigMove  = input.float(1.0, "Count a fall of at least (%)", minval = 0.1)
+
+yieldNow = request.security("TVC:US02Y", timeframe.period, close)
+stock    = request.security(stockSym, timeframe.period, close)
+
+dy = 100.0 * (yieldNow - yieldNow[1])
+ds = 100.0 * (stock / stock[1] - 1)
+
+link = ta.correlation(ds, dy, window)
+beta = link * ta.stdev(dy, window) / ta.stdev(ds, window)
+
+// On days stocks fell hard, how often did the 2-year fall too?
+bigFall  = ds <= -bigMove
+falls    = math.sum(bigFall ? 1.0 : 0.0, window)
+cushions = math.sum(bigFall and dy < 0 ? 1.0 : 0.0, window)
+
+kind = ds > 0 ? (dy > 0 ? "Growth" : "Relief") : (dy > 0 ? "Squeeze" : "Fear")
+
+plot(link, "Link (-1 to +1)", link > 0 ? #257de0 : #f47230, 2, plot.style_columns)
+plot(0, "Zero", chart.fg_color, 1)
+
+// Readout
+row(table t, int r, string label, string v) =>
+    table.cell(t, 0, r, label, text_color = chart.fg_color, text_halign = text.align_left, text_size = size.small)
+    table.cell(t, 1, r, v, text_color = chart.fg_color, text_halign = text.align_right, text_size = size.small)
+
+if barstate.islast
+    var table t = table.new(position.top_right, 2, 5, bgcolor = color.new(chart.bg_color, 10), border_width = 1)
+    row(t, 0, "Link, last " + str.tostring(window) + " days", str.tostring(link, "0.00"))
+    row(t, 1, "2-year move per 1% in stocks", str.tostring(beta, "0.0") + "bps")
+    row(t, 2, "Big falls where the 2-year fell too", str.tostring(cushions, "0") + " of " + str.tostring(falls, "0"))
+    row(t, 3, "Latest day", kind)

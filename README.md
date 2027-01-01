@@ -22,8 +22,8 @@ Rates don't move alone.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 4 | Stocks and yields | When do they move together, and when don't they? | Next |
-| 5 | The dollar | Why does it follow real rates, and when does it stop? | Planned |
+| 4 | [Stocks and yields](lessons/04-stocks-and-yields.md) | When do they move together, and when don't they? | [The link, and types of day](models/04-stocks-and-yields.md) |
+| 5 | The dollar | Why does it follow real rates, and when does it stop? | Next |
 
 ### Topic 3: Inside the stock market
 
