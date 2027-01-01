@@ -21,7 +21,7 @@ A currency only has a price against something else. The **dollar index** is an a
 - If the dollar rises against **everyone by a similar amount**, it's a dollar story.
 - If it rises against **just one**, it's that country's story.
 
-**Closer to home:** since September 28, the dollar index is up 6%, but the dollar is *down* about 2% against the rupee. Headlines about a strong dollar don't always mean a weak rupee. India's central bank manages the rupee closely, so it can go its own way for months. We haven't studied why it did this time.
+**Closer to home:** since September 28, the dollar index is up 6%, but the dollar is *down* about 2% against the rupee. Headlines about a strong dollar don't always mean a weak rupee. India's central bank manages the rupee closely, so it can go its own way for months. [Lesson 14](14-india.md) looks at why it did this time.
 
 ## 3. What happened in 2026
 

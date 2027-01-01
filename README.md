@@ -58,7 +58,7 @@ What all this means from here.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 14 | India | How does US macro reach Nifty and the rupee? | Next |
+| 14 | [India](lessons/14-india.md) | How does US macro reach Nifty and the rupee? | Waiting to be tested |
 
 ### Topic 6: Using it
 
@@ -66,7 +66,7 @@ From understanding to judgement.
 
 | | Lesson | The question | Model |
 |---|---|---|---|
-| 15 | Building a view | How do you make a view you can prove wrong? | Planned |
+| 15 | Building a view | How do you make a view you can prove wrong? | Next |
 | 16 | Managing risk | How do good traders survive being wrong half the time? | Planned |
 
 ## What to check next
